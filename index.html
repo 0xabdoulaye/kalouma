@@ -20,13 +20,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&amp;display=swap">
-<link rel="preload" as="image" href="assets/img/accueil-a-la-une.webp" type="image/webp">
+<link rel="preload" as="image" href="assets/img/accueil.webp" type="image/webp">
 <link rel="icon" href="images/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script src="js/analytics.js" defer></script>
 <script src="js/site.js?v=4" defer></script>
 <script type="application/ld+json">
@@ -38,7 +38,7 @@
   "description": "Petites annonces gratuites en Guinée. Publiez, cherchez et contactez le vendeur directement.",
   "operatingSystem": "Android, iOS",
   "applicationCategory": "ShoppingApplication",
-  "softwareVersion": "1.0.23",
+  "softwareVersion": "1.0.27",
   "inLanguage": "fr",
   "image": "https://kalouma.com/assets/og-image.png",
   "installUrl": [
@@ -54,10 +54,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Kalouma est-il gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Publier, chercher, contacter et discuter sont gratuits. Seul le Boost est payant." } },
+    { "@type": "Question", "name": "Kalouma est-il gratuit ?", "acceptedAnswer": { "@type": "Answer", "text": "Oui. Publier, chercher, appeler et discuter sont gratuits. Seuls le Boost et l'abonnement des boutiques sont payants." } },
     { "@type": "Question", "name": "Comment publier une annonce ?", "acceptedAnswer": { "@type": "Answer", "text": "Touchez « + », ajoutez vos photos, le prix et votre quartier." } },
     { "@type": "Question", "name": "Comment contacter un vendeur ?", "acceptedAnswer": { "@type": "Answer", "text": "Depuis l'annonce, par message, ou par appel si le vendeur a ajouté son numéro." } },
-    { "@type": "Question", "name": "Kalouma prend-il une commission ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Pour les annonces, vous payez le vendeur directement. Pour les boutiques, vous payez la boutique par Orange Money." } },
+    { "@type": "Question", "name": "Kalouma prend-il une commission ?", "acceptedAnswer": { "@type": "Answer", "text": "Non. Vous payez le vendeur, ou la boutique, directement. Kalouma ne prend rien sur vos ventes." } },
+    { "@type": "Question", "name": "Faut-il un compte ?", "acceptedAnswer": { "@type": "Answer", "text": "Non pour voir les annonces et appeler un vendeur. Oui pour publier, écrire, suivre ou commander." } },
+    { "@type": "Question", "name": "Comment commander dans une boutique ?", "acceptedAnswer": { "@type": "Answer", "text": "Choisissez le produit et votre quartier, payez la boutique par Orange Money, puis envoyez la capture du reçu dans l'app. La boutique confirme, et vous suivez la commande." } },
+    { "@type": "Question", "name": "Comment se passe la livraison ?", "acceptedAnswer": { "@type": "Answer", "text": "Chaque boutique l'indique avant la commande : gratuite, à discuter par téléphone, ou à venir chercher." } },
+    { "@type": "Question", "name": "Comment ouvrir ma boutique ?", "acceptedAnswer": { "@type": "Answer", "text": "Dans l'app, onglet Boutiques, touchez « Ouvrez votre boutique sur Kalouma ». Notre équipe vous appelle." } },
     { "@type": "Question", "name": "Dans quelles villes ?", "acceptedAnswer": { "@type": "Answer", "text": "Partout en Guinée, de Conakry à N'Zérékoré." } },
     { "@type": "Question", "name": "Comment supprimer mon compte ?", "acceptedAnswer": { "@type": "Answer", "text": "Dans l'app (Profil → Paramètres), ou sur la page Supprimer mon compte : https://kalouma.com/delete-account.html" } }
   ]
@@ -74,6 +78,7 @@
       <ul>
         <li><a href="#t-comment">Comment ça marche</a></li>
         <li><a href="#t-app">Fonctionnalités</a></li>
+        <li><a href="#t-boutique">Boutiques</a></li>
         <li><a href="#t-boost">Boost</a></li>
         <li><a href="#t-conf">Sécurité</a></li>
         <li><a href="#t-faq">Questions</a></li>
@@ -102,7 +107,7 @@
         </div>
       </div>
       <div class="hero-visual">
-        <figure class="phone"><img src="assets/img/accueil-a-la-une.webp" width="720" height="1390" fetchpriority="high" decoding="async" alt="Capture de l'app Kalouma : l'accueil avec la recherche, les catégories et les annonces à la une."></figure>
+        <figure class="phone"><img src="assets/img/accueil.webp" width="720" height="1390" fetchpriority="high" decoding="async" alt="L'accueil de Kalouma : les onglets Annonces, Pour toi et Suivis, les catégories et les annonces à la une."></figure>
       </div>
     </div>
   </section>
@@ -114,66 +119,51 @@
         <li class="step">
           <div class="step-text">
             <span class="step-num">1</span>
-            <h3>Ouvrez l'app</h3>
-            <p>Inscrivez-vous en un geste, ou parcourez les annonces sans compte.</p>
+            <h3>Cherchez</h3>
+            <p>Par catégorie, par mot, ou au plus près de votre quartier.</p>
           </div>
-          <div class="phones phones--single">
-            <figure class="phone"><img src="assets/img/bienvenue.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture de l'écran de bienvenue : « Des petites annonces gratuites », avec les boutons Continuer avec Google et Continuer avec l'e-mail."></figure>
+          <div class="phones">
+            <figure class="phone"><img src="assets/img/categories.webp" width="720" height="1390" loading="lazy" decoding="async" alt="La liste des catégories, avec le nombre d'annonces de chacune."></figure>
+            <figure class="phone"><img src="assets/img/pres-de-chez-vous.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Les annonces près de Kobaya, de la plus proche à la plus lointaine."></figure>
           </div>
         </li>
         <li class="step">
           <div class="step-text">
             <span class="step-num">2</span>
-            <h3>Chercher</h3>
-            <p>Par catégorie, par mot, par ville ou autour de vous.</p>
+            <h3>Contactez</h3>
+            <p>Appelez le vendeur sans compte, ou écrivez-lui dans l'app.</p>
           </div>
-          <div class="phones">
-            <figure class="phone"><img src="assets/img/recherche-filtres.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture des filtres de recherche : catégorie, ville, tri et option À proximité."></figure>
-            <figure class="phone"><img src="assets/img/recherche-resultats.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture des résultats d'une recherche « moto » : 3 résultats."></figure>
+          <div class="phones phones--single">
+            <figure class="phone"><img src="assets/img/annonce.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Une annonce de voiture : photo, prix, description, et les boutons Appeler et Discuter."></figure>
           </div>
         </li>
         <li class="step">
           <div class="step-text">
             <span class="step-num">3</span>
-            <h3>Contacter</h3>
-            <p>Appelez le vendeur ou envoyez-lui un message, directement depuis l'annonce.</p>
+            <h3>Publiez</h3>
+            <p>C'est gratuit : jusqu'à 10 photos, votre prix, votre quartier.</p>
           </div>
-          <div class="phones">
-            <figure class="phone"><img src="assets/img/annonce-photos.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture d'une annonce : photos de la moto TVS JIVE 110, prix, et boutons Appeler et Discuter."></figure>
-            <figure class="phone"><img src="assets/img/annonce-vendeur.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture du bas d'une annonce : bouton Laisser un avis, localisation et produits similaires à proximité."></figure>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <span class="step-num">4</span>
-            <h3>Publier</h3>
-            <p>Gratuit, jusqu'à 10 photos, votre prix, votre quartier.</p>
-          </div>
-          <div class="phones">
-            <figure class="phone"><img src="assets/img/publier-choix.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture de l'écran Publier : « Une petite annonce », publier est gratuit, jusqu'à 10 photos."></figure>
-            <figure class="phone"><img src="assets/img/publier-prix-lieu.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture du formulaire de publication : état de l'article, prix en GNF, description et quartier."></figure>
+          <div class="phones phones--single">
+            <figure class="phone"><img src="assets/img/publier.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Le formulaire de publication : photos, titre, catégorie, état et prix."></figure>
           </div>
         </li>
       </ol>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="t-cat">
+  <section class="section" aria-labelledby="t-fil">
     <div class="wrap cat">
       <div>
-        <h2 class="h2" id="t-cat">Catégories</h2>
-        <p class="lead">Trouvez vite ce qui vous intéresse.</p>
-        <ul class="pills">
-          <li>Véhicules</li>
-          <li>Téléphones et électronique</li>
-          <li>Mode</li>
-          <li>Maison</li>
-          <li>Immobilier</li>
-          <li>Et d'autres</li>
+        <h2 class="h2" id="t-fil">Pour toi</h2>
+        <p class="lead">Les annonces en plein écran, une à la fois. Glissez vers le haut pour la suivante.</p>
+        <ul class="points">
+          <li>Des photos en entier, et les vidéos des boutiques</li>
+          <li>Plus vous aimez, plus les annonces vous ressemblent</li>
+          <li>Suivez un vendeur : ses nouveautés arrivent dans « Suivis »</li>
         </ul>
       </div>
       <div class="phones phones--single">
-        <figure class="phone"><img src="assets/img/categorie-vehicules.webp" width="720" height="1390" loading="lazy" decoding="async" alt="Capture de la catégorie Véhicules : 14 annonces de motos et d'accessoires."></figure>
+        <figure class="phone"><img src="assets/img/pour-toi.webp" width="720" height="1390" loading="lazy" decoding="async" alt="L'onglet Pour toi : une tenue en photo plein écran, son prix et le bouton Écrire."></figure>
       </div>
     </div>
   </section>
@@ -188,24 +178,24 @@
           <p>Discutez avec le vendeur et envoyez des photos.</p>
         </li>
         <li class="feature">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></svg></span>
-          <h3>Partage</h3>
-          <p>Envoyez une annonce sur WhatsApp ou Facebook, avec sa photo et son prix.</p>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+          <h3>À proximité</h3>
+          <p>Choisissez votre quartier, les annonces les plus proches passent en premier.</p>
         </li>
         <li class="feature">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9"/><path d="M10.3 20.5a2 2 0 0 0 3.4 0"/></svg></span>
           <h3>Alertes</h3>
-          <p>Baisse de prix, nouvelles annonces dans vos catégories, nouveaux articles des vendeurs que vous suivez.</p>
+          <p>Une réponse, une baisse de prix, une nouveauté d'un vendeur suivi : vous êtes prévenu.</p>
         </li>
         <li class="feature">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg></span>
           <h3>Avis</h3>
-          <p>Notez les vendeurs et lisez les avis des autres acheteurs.</p>
+          <p>Notez les vendeurs et les boutiques, et lisez les avis des autres.</p>
         </li>
         <li class="feature">
-          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3.5 4h17l1 6h-19z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
-          <h3>Boutiques</h3>
-          <p>Commandez chez des boutiques partenaires. Vous payez la boutique par Orange Money, et vous confirmez la réception à la livraison.</p>
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6"/></svg></span>
+          <h3>Partage</h3>
+          <p>Envoyez une annonce sur WhatsApp ou Facebook, avec sa photo et son prix.</p>
         </li>
         <li class="feature">
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="4"/><path d="M2.5 20.5a7 7 0 0 1 14 0"/><path d="M19.5 8v6M16.5 11h6"/></svg></span>
@@ -216,15 +206,42 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="t-boutique">
+    <div class="wrap">
+      <h2 class="h2" id="t-boutique">Boutiques</h2>
+      <p class="lead">Des boutiques vérifiées par notre équipe. Vous commandez dans l'app et vous payez la boutique directement.</p>
+      <div class="duo">
+        <div class="volet">
+          <h3>Vous achetez</h3>
+          <ol class="suite">
+            <li>Choisissez le produit et votre quartier.</li>
+            <li>Payez la boutique par Orange Money et envoyez la capture du reçu.</li>
+            <li>Suivez la commande : confirmée, en route, reçue.</li>
+          </ol>
+          <p>Livraison gratuite, à discuter, ou à venir chercher : c'est écrit avant de commander.</p>
+        </div>
+        <div class="volet">
+          <h3>Vous vendez</h3>
+          <ol class="suite">
+            <li>Demandez votre boutique dans l'app, notre équipe vous appelle.</li>
+            <li>Ajoutez vos produits, leur stock et vos vidéos d'une minute.</li>
+            <li>Recevez l'argent sur votre compte. La comptabilité se fait toute seule.</li>
+          </ol>
+          <p>Gratuit jusqu'à 5 commandes payées, puis un abonnement. Aucune commission.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" aria-labelledby="t-boost">
     <div class="wrap band-grid">
       <div class="band-text">
         <p class="eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H12L11 22l8.5-11.5H12z"/></svg>Boost</p>
         <h2 class="h2" id="t-boost">Mettez votre annonce en tête des listes pendant 7 jours.</h2>
-        <p class="band-sub">Touchez « Booster » depuis l'app. C'est la seule option payante de Kalouma.</p>
+        <p class="band-sub">Touchez « Booster » depuis l'app. Votre annonce porte la mention « Sponsorisé ».</p>
       </div>
       <div class="peek">
-        <figure class="phone phone--crop"><img src="assets/img/boost.webp?v=3" width="720" height="1507" loading="lazy" decoding="async" alt="Capture de l’accueil de l’app : annonces à la une avec le badge Boost, et bandeau « Boostez vos annonces »."></figure>
+        <figure class="phone"><img src="assets/img/accueil.webp" width="720" height="1390" loading="lazy" decoding="async" alt="L'accueil : deux annonces à la une avec la mention Sponsorisé."></figure>
       </div>
     </div>
   </section>
@@ -265,7 +282,7 @@
       <div class="faq">
         <details>
           <summary>Kalouma est-il gratuit ?</summary>
-          <p>Oui. Publier, chercher, contacter et discuter sont gratuits. Seul le Boost est payant.</p>
+          <p>Oui. Publier, chercher, appeler et discuter sont gratuits. Seuls le Boost et l'abonnement des boutiques sont payants.</p>
         </details>
         <details>
           <summary>Comment publier une annonce ?</summary>
@@ -277,7 +294,23 @@
         </details>
         <details>
           <summary>Kalouma prend-il une commission ?</summary>
-          <p>Non. Pour les annonces, vous payez le vendeur directement. Pour les boutiques, vous payez la boutique par Orange Money.</p>
+          <p>Non. Vous payez le vendeur, ou la boutique, directement. Kalouma ne prend rien sur vos ventes.</p>
+        </details>
+        <details>
+          <summary>Faut-il un compte ?</summary>
+          <p>Non pour voir les annonces et appeler un vendeur. Oui pour publier, écrire, suivre ou commander.</p>
+        </details>
+        <details>
+          <summary>Comment commander dans une boutique ?</summary>
+          <p>Choisissez le produit et votre quartier, payez la boutique par Orange Money, puis envoyez la capture du reçu dans l'app. La boutique confirme, et vous suivez la commande.</p>
+        </details>
+        <details>
+          <summary>Comment se passe la livraison ?</summary>
+          <p>Chaque boutique l'indique avant la commande : gratuite, à discuter par téléphone, ou à venir chercher.</p>
+        </details>
+        <details>
+          <summary>Comment ouvrir ma boutique ?</summary>
+          <p>Dans l'app, onglet Boutiques, touchez « Ouvrez votre boutique sur Kalouma ». Notre équipe vous appelle.</p>
         </details>
         <details>
           <summary>Dans quelles villes ?</summary>

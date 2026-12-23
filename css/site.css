@@ -228,3 +228,32 @@ a:hover{color:var(--blue-ink-hover)}
   .nav a:hover{color:var(--ink)}
   .header-actions{margin-left:28px}
 }
+
+/* Pour toi et boutiques */
+.points,.suite{display:grid;gap:12px;margin-top:24px;font-size:17px}
+.points li{position:relative;padding-left:24px}
+.points li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.duo{display:grid;gap:16px;margin-top:32px}
+.volet{padding:24px;border:1px solid var(--line);border-radius:16px}
+.volet h3{font-size:22px}
+.volet>p{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted)}
+.suite{counter-reset:n;margin-top:18px}
+.suite li{position:relative;padding-left:32px;counter-increment:n}
+.suite li::before{content:counter(n) ".";position:absolute;left:0;font-weight:800;color:var(--blue-ink)}
+@media (min-width:768px){.duo{grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}.volet{padding:32px}}
+
+/* Pages légales */
+.legal{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+.legal h1{font-size:34px;letter-spacing:-.03em}
+.legal h2{margin:36px 0 12px;font-size:21px}
+.legal h3{margin:24px 0 8px;font-size:17px}
+.legal p,.legal li{color:#344054}
+.legal p+p,.legal ul+p,.legal p+ul,.legal p+ol{margin-top:12px}
+.legal ul,.legal ol{display:grid;gap:8px;padding-left:20px;list-style:disc}
+.legal ol{list-style:decimal}
+.legal h1+p{margin-top:8px;color:var(--muted)}
+.legal .resume{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--gray);color:var(--ink)}
+.legal table{width:100%;border-collapse:collapse;font-size:15px}
+.legal th,.legal td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+@media (min-width:768px){.legal{padding:64px 20px 96px}.legal h1{font-size:42px}}
+.legal ol+p,.legal ul+p,.legal div>p:first-child,.legal table+p,.legal table+div{margin-top:20px}
